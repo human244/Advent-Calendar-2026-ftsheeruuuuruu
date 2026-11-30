@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Grand Christmas Hotel — Advent Calendar 2026</title>
+  <title>Your Little Christmas Treat — Advent Calendar 2026</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -14,13 +14,19 @@
       --cream-soft: #f5efe6;
       --pine-muted: #283b32;
       --door-wood: #3d1d1d;
+      --artwork-url: url('1000146741.jpg');
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      cursor: none !important; /* Hide default pointer for magic snowflake */
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      * {
+        cursor: none !important;
+      }
     }
 
     body {
@@ -48,6 +54,13 @@
       text-shadow: 0 0 10px rgba(230, 194, 128, 0.9), 0 0 20px rgba(255, 255, 255, 0.7);
       transform: translate(-50%, -50%);
       transition: transform 0.08s ease-out;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #magic-cursor,
+      .sparkle {
+        display: none !important;
+      }
     }
 
     .sparkle {
@@ -111,9 +124,10 @@
     .roof-sign {
       font-family: 'Cinzel Decorative', serif;
       color: var(--gold-warm);
-      font-size: clamp(0.95rem, 2.2vw, 1.45rem);
-      letter-spacing: 2px;
+      font-size: clamp(0.85rem, 2vw, 1.35rem);
+      letter-spacing: 1.5px;
       text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      text-align: center;
     }
 
     /* Dollhouse Body */
@@ -134,7 +148,7 @@
       inset: 0;
       z-index: 30;
       display: flex;
-      transition: pointer-events 0.2s;
+      cursor: pointer;
     }
 
     .front-doors.opened {
@@ -200,7 +214,7 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 35;
-      background: rgba(22, 20, 28, 0.88);
+      background: rgba(22, 20, 28, 0.9);
       border: 2px solid var(--gold-warm);
       color: var(--cream-soft);
       padding: 16px 28px;
@@ -218,28 +232,39 @@
       background: #2b222c;
     }
 
-    .front-doors.opened + .enter-prompt {
+    .enter-prompt.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Hotel Interior: 24 Windows Grid */
+    /* Hotel Interior: 24 Windows Grid + Ribbon Illustration */
     .hotel-interior {
+      position: relative;
       padding: 28px 22px 34px;
-      background-image: radial-gradient(rgba(217, 184, 143, 0.08) 1px, transparent 1px);
-      background-size: 18px 18px;
+      background-color: var(--hotel-wall);
+      background-image:
+        linear-gradient(180deg, rgba(22, 20, 28, 0.58) 0%, rgba(40, 20, 24, 0.68) 100%),
+        var(--artwork-url);
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat;
     }
 
     .garland-bar {
+      position: relative;
+      z-index: 2;
       text-align: center;
       font-size: 1.15rem;
       letter-spacing: 8px;
       color: var(--gold-warm);
       margin-bottom: 18px;
-      opacity: 0.85;
+      opacity: 0.92;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
     .windows-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 16px;
@@ -256,7 +281,7 @@
     .hotel-window {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: linear-gradient(180deg, #2b2638 0%, #4a3531 100%);
+      background: linear-gradient(180deg, rgba(43, 38, 56, 0.88) 0%, rgba(74, 53, 49, 0.88) 100%);
       border: 4px solid var(--hotel-trim);
       border-radius: 36px 36px 4px 4px;
       display: flex;
@@ -268,7 +293,6 @@
       overflow: hidden;
     }
 
-    /* Window Panes & Garland */
     .hotel-window::before {
       content: "🌿✨🌿";
       position: absolute;
@@ -289,7 +313,7 @@
     }
 
     .hotel-window.unlocked {
-      background: linear-gradient(180deg, #8c583a 0%, #c98a4b 100%);
+      background: linear-gradient(180deg, rgba(140, 88, 58, 0.9) 0%, rgba(201, 138, 75, 0.9) 100%);
       box-shadow: inset 0 0 20px rgba(255, 224, 163, 0.6), 0 0 15px rgba(230, 194, 128, 0.35);
     }
 
@@ -309,7 +333,7 @@
       font-size: 0.72rem;
       margin-top: 4px;
       z-index: 2;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     /* Modal Popup for Daily Window */
@@ -356,7 +380,7 @@
 
     .modal-image {
       width: 100%;
-      height: 230px;
+      height: 250px;
       object-fit: cover;
       border-radius: 10px;
       border: 2px solid var(--hotel-trim);
@@ -425,7 +449,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Preview helper button (Remove before sharing if desired) */
     .preview-toggle {
       position: fixed;
       top: 12px;
@@ -446,17 +469,273 @@
   <div id="magic-cursor">❄️</div>
   <div id="snow-container"></div>
 
-  <!-- Preview toggle so you can test all 24 days before December -->
+  <!-- Preview toggle so you can test all 24 days -->
   <button class="preview-toggle" id="previewBtn">Preview Mode: OFF</button>
 
   <div class="dollhouse-wrapper">
     <div class="roof">
-      <div class="roof-sign">✦ THE GRAND NOËL HOTEL ✦</div>
+      <div class="roof-sign">✦ YOUR LITTLE CHRISTMAS TREAT ✦</div>
     </div>
 
     <div class="house-body">
       <!-- Dollhouse Front Doors -->
       <div class="front-doors" id="frontDoors">
         <div class="door-panel door-left">
-          <div class="door-
+          <div class="door-wreath-half"></div>
+        </div>
+        <div class="door-panel door-right">
+          <div class="door-wreath-half"></div>
+        </div>
+      </div>
 
+      <button class="enter-prompt" id="enterBtn" type="button">
+        ✦ Unwrap Your Treat ✦
+      </button>
+
+      <!-- Hotel Interior with Ribbon Artwork & 24 Advent Windows -->
+      <div class="hotel-interior">
+        <div class="garland-bar">✦ 🎄 ✨ 🕯️ ✨ 🎄 ✦</div>
+        <div class="windows-grid" id="windowsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Window Modal -->
+  <div class="modal-backdrop" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle">
+    <div class="modal-card">
+      <h2 class="modal-day-title" id="modalDayTitle">December 1</h2>
+      <img class="modal-image" id="modalImage" src="1000146741.jpg" alt="December treat" />
+      <p class="carol-lines" id="modalCarol"></p>
+      <div class="btn-row">
+        <button class="btn btn-close" id="closeModalBtn" type="button">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock-toast"></div>
+
+  <script>
+    const ADVENT_DATA = {
+      1: {
+        image: '1000146741.jpg',
+        carol: "On the first day of December light,\nA golden ribbon winds the way,\nTo greet the hush of winter night\nWith a small and quiet treat today."
+      },
+      2: {
+        image: '1000146741.jpg',
+        carol: "A second lantern softly glows,\nBeside the frosted windowpane,\nWhere gentle evening breezes blow\nAnd winter's carols start again."
+      },
+      3: {
+        image: '1000146741.jpg',
+        carol: "Three twinkling stars above the pine,\nA cottage tucked in snowy white,\nWhile crimson berries softly shine\nTo warm the stillness of the night."
+      },
+      4: {
+        image: '1000146741.jpg',
+        carol: "Four little steps along the trail,\nWith spice and warmth in every breeze,\nA gentle carol on the gale\nAmong the frost-enveloped trees."
+      },
+      5: {
+        image: '1000146741.jpg',
+        carol: "Five silver bells begin to ring,\nSoft echoes in the twilight air,\nA quiet joy the season brings\nTo every window waiting there."
+      },
+      6: {
+        image: '1000146741.jpg',
+        carol: "Six little ribbons curled and neat,\nBound up with stars of amber gold,\nA simple, tender winter treat\nBefore the deeper frost takes hold."
+      },
+      7: {
+        image: '1000146741.jpg',
+        carol: "Seven white flakes drift slowly down,\nA velvet hush on roof and bough,\nA peaceful pause in every town\nThat holds the magic here and now."
+      },
+      8: {
+        image: '1000146741.jpg',
+        carol: "Eight candles burn with steady grace,\nCasting a warm and amber glow,\nUpon a calm and sheltered place\nBeneath a blanket made of snow."
+      },
+      9: {
+        image: '1000146741.jpg',
+        carol: "Nine carolers with voices low\nSing softly through the dusk so deep,\nWhere golden lanterns gently show\nThe quiet promises we keep."
+      },
+      10: {
+        image: '1000146741.jpg',
+        carol: "Ten little stars in midnight blue\nKeep watch above the evergreen,\nA calm and gentle gift for you\nIn every quiet, wintry scene."
+      },
+      11: {
+        image: '1000146741.jpg',
+        carol: "Eleven footsteps on the snow,\nUnrushed and light along the lane,\nWhere warm and steady embers glow\nBehind the glass of every pane."
+      },
+      12: {
+        image: '1000146741.jpg',
+        carol: "Twelve hours of dusk and candlelight,\nA garland hung with evergreen,\nA little sweetness for the night\nThe softest winter you have seen."
+      },
+      13: {
+        image: '1000146741.jpg',
+        carol: "Thirteen bright sparks of festive cheer\nRise gently from the hearth so warm,\nA quiet haven drawing near\nBeyond the reach of winter's storm."
+      },
+      14: {
+        image: '1000146741.jpg',
+        carol: "Fourteen soft notes of holiday song\nDrift out across the moonlit street,\nA gentle rhythm, calm and long,\nThat makes the wintry hour complete."
+      },
+      15: {
+        image: '1000146741.jpg',
+        carol: "Fifteen gold ornaments agleam\nUpon a bough of spruce and fir,\nAs twilight weaves a quiet dream\nWhere only falling snowflakes stir."
+      },
+      16: {
+        image: '1000146741.jpg',
+        carol: "Sixteen small lanterns on the post\nLight up the path with amber grace,\nA gentle warmth to cherish most\nWithin this still and cozy space."
+      },
+      17: {
+        image: '1000146741.jpg',
+        carol: "Seventeen wishes tied with thread\nOf silver light and pine-scent air,\nA quiet joy where peace is spread\nFor every spirit resting there."
+      },
+      18: {
+        image: '1000146741.jpg',
+        carol: "Eighteen soft rays of morning frost\nCatching the gold along the trim,\nNo gentle memory is lost\nWhen winter days grow soft and dim."
+      },
+      19: {
+        image: '1000146741.jpg',
+        carol: "Nineteen warm cups of spiced delight\nShared in the quiet of the eve,\nAs stars come out to bless the night\nAnd carols linger on the eaves."
+      },
+      20: {
+        image: '1000146741.jpg',
+        carol: "Twenty bright ribbons looped and tied\nWith crimson berries and with gold,\nA little treasure kept inside\nTo brighten up the winter cold."
+      },
+      21: {
+        image: '1000146741.jpg',
+        carol: "Twenty-one evenings deep and still,\nThe longest night turns toward the light,\nA gentle hush on vale and hill\nThat holds a promise calm and bright."
+      },
+      22: {
+        image: '1000146741.jpg',
+        carol: "Twenty-two lanterns all alight\nGuide weary hearts along the way,\nWith softest carols in the night\nTo welcome in a brighter day."
+      },
+      23: {
+        image: '1000146741.jpg',
+        carol: "Twenty-three bells chime soft and clear,\nThe eve of Christmas draws so nigh,\nWith golden warmth and comfort near\nBeneath a star-embroidered sky."
+      },
+      24: {
+        image: '1000146741.jpg',
+        carol: "Twenty-four lights in peaceful gleam,\nA carol sung so sweet and low,\nYour little treat, a winter dream,\nHas come to rest in velvet snow."
+      }
+    };
+
+    const windowsGrid = document.getElementById('windowsGrid');
+    const frontDoors = document.getElementById('frontDoors');
+    const enterBtn = document.getElementById('enterBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const dayModal = document.getElementById('dayModal');
+    const modalDayTitle = document.getElementById('modalDayTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalCarol = document.getElementById('modalCarol');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const lockToast = document.getElementById('lock-toast');
+    const magicCursor = document.getElementById('magic-cursor');
+    const snowContainer = document.getElementById('snow-container');
+
+    let previewMode = false;
+    let toastTimer = null;
+
+    function openHotelDoors() {
+      frontDoors.classList.add('opened');
+      enterBtn.classList.add('hidden');
+    }
+
+    frontDoors.addEventListener('click', openHotelDoors);
+    enterBtn.addEventListener('click', openHotelDoors);
+
+    function getUnlockedMaxDay() {
+      if (previewMode) return 24;
+      const now = new Date();
+      if (now.getMonth() === 11) {
+        return Math.min(24, now.getDate());
+      }
+      return 0;
+    }
+
+    function showToast(message) {
+      lockToast.textContent = message;
+      lockToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        lockToast.classList.remove('show');
+      }, 2400);
+    }
+
+    function openWindowModal(day) {
+      const entry = ADVENT_DATA[day];
+      modalDayTitle.textContent = `December ${day}`;
+      modalImage.src = entry.image;
+      modalImage.alt = `December ${day} — Your Little Christmas Treat`;
+      modalCarol.innerHTML = entry.carol.replace(/\n/g, '<br>');
+      dayModal.classList.add('active');
+    }
+
+    function renderWindows() {
+      const maxUnlocked = getUnlockedMaxDay();
+      windowsGrid.innerHTML = '';
+
+      for (let day = 1; day <= 24; day++) {
+        const isUnlocked = day <= maxUnlocked;
+        const win = document.createElement('button');
+        win.type = 'button';
+        win.className = `hotel-window ${isUnlocked ? 'unlocked' : ''}`;
+        win.setAttribute('aria-label', `December ${day}, ${isUnlocked ? 'Unlocked' : 'Locked'}`);
+
+        win.innerHTML = `
+          <span class="window-number">${day}</span>
+          <span class="window-status">${isUnlocked ? '✨ Open' : '🔒 Dec ' + day}</span>
+        `;
+
+        win.addEventListener('click', () => {
+          if (isUnlocked) {
+            openWindowModal(day);
+          } else {
+            showToast(`Window ${day} opens on December ${day}. Turn on Preview Mode to peek early.`);
+          }
+        });
+
+        windowsGrid.appendChild(win);
+      }
+    }
+
+    previewBtn.addEventListener('click', () => {
+      previewMode = !previewMode;
+      previewBtn.textContent = `Preview Mode: ${previewMode ? 'ON' : 'OFF'}`;
+      renderWindows();
+    });
+
+    closeModalBtn.addEventListener('click', () => dayModal.classList.remove('active'));
+    dayModal.addEventListener('click', (e) => {
+      if (e.target === dayModal) dayModal.classList.remove('active');
+    });
+
+    // Snowflake cursor & sparkles on desktop pointers
+    let lastSparkle = 0;
+    document.addEventListener('mousemove', (e) => {
+      magicCursor.style.left = `${e.clientX}px`;
+      magicCursor.style.top = `${e.clientY}px`;
+
+      const now = Date.now();
+      if (now - lastSparkle > 75) {
+        lastSparkle = now;
+        const sparkle = document.createElement('span');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = '✦';
+        sparkle.style.left = `${e.clientX}px`;
+        sparkle.style.top = `${e.clientY}px`;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 900);
+      }
+    });
+
+    // Subtle background snow
+    for (let i = 0; i < 26; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'bg-snow';
+      flake.textContent = '•';
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.fontSize = `${10 + Math.random() * 10}px`;
+      flake.style.animationDuration = `${8 + Math.random() * 10}s`;
+      flake.style.animationDelay = `${-Math.random() * 10}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    renderWindows();
+  </script>
+</body>
+</html>
