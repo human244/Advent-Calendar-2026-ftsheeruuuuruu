@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -449,10 +449,10 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .preview-toggle {
+    .preview-toggle,
+    .music-toggle {
       position: fixed;
       top: 12px;
-      right: 12px;
       z-index: 90;
       background: rgba(29, 24, 34, 0.85);
       border: 1px solid var(--hotel-trim);
@@ -460,17 +460,37 @@
       padding: 6px 12px;
       border-radius: 20px;
       font-size: 0.75rem;
+      transition: background 0.2s;
+    }
+
+    .preview-toggle:hover,
+    .music-toggle:hover {
+      background: #2b222c;
+    }
+
+    .preview-toggle {
+      right: 12px;
+    }
+
+    .music-toggle {
+      right: 138px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Background Symphony Audio -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="deck-the-halls-symphony.mp3" type="audio/mpeg">
+  </audio>
+
   <!-- Magic Snowflake Cursor -->
   <div id="magic-cursor">❄️</div>
   <div id="snow-container"></div>
 
-  <!-- Preview toggle so you can test all 24 days -->
-  <button class="preview-toggle" id="previewBtn">Preview Mode: OFF</button>
+  <!-- Top-right controls -->
+  <button class="music-toggle" id="musicBtn" type="button">♪ Music: OFF</button>
+  <button class="preview-toggle" id="previewBtn" type="button">Preview Mode: OFF</button>
 
   <div class="dollhouse-wrapper">
     <div class="roof">
@@ -517,35 +537,35 @@
   <script>
     const ADVENT_DATA = {
       1: {
-        image: 'day1.jpg',
-        carol: "We light a thousandcandlesbright,\nAroundthe earth today,\nAnd all the beams will shine across\nThe heavens grand display."
+        image: '1000146741.jpg',
+        carol: "On the first day of December light,\nA golden ribbon winds the way,\nTo greet the hush of winter night\nWith a small and quiet treat today."
       },
       2: {
-        image: 'day2.jpg',
-        carol: "O come let us adore him."
+        image: '1000146741.jpg',
+        carol: "A second lantern softly glows,\nBeside the frosted windowpane,\nWhere gentle evening breezes blow\nAnd winter's carols start again."
       },
       3: {
-        image: 'day3.jpg',
-        carol: "Silent night,\nHoly night,\nAll is calm\nAll is bright."
+        image: '1000146741.jpg',
+        carol: "Three twinkling stars above the pine,\nA cottage tucked in snowy white,\nWhile crimson berries softly shine\nTo warm the stillness of the night."
       },
       4: {
-        image: 'day4.jpg',
-        carol: "Joyful all ye nations rise,\nJoin the triumph of the skies ,\n with angelic host proclaim, n\Christ is born in Bethlehem."
+        image: '1000146741.jpg',
+        carol: "Four little steps along the trail,\nWith spice and warmth in every breeze,\nA gentle carol on the gale\nAmong the frost-enveloped trees."
       },
       5: {
-        image: 'day5.jpg',
-        carol: "Joy to the world,\nAThe Lord is come ,\nLet earth receive her King."
+        image: '1000146741.jpg',
+        carol: "Five silver bells begin to ring,\nSoft echoes in the twilight air,\nA quiet joy the season brings\nTo every window waiting there."
       },
       6: {
-        image: 'day6.jpg',
-        carol: "O little town of Bethlehem,\nO still we see thee lie,\n Above thy deep and dreamless sleep\nThe silent starsgo by."
+        image: '1000146741.jpg',
+        carol: "Six little ribbons curled and neat,\nBound up with stars of amber gold,\nA simple, tender winter treat\nBefore the deeper frost takes hold."
       },
       7: {
-        image: 'day7.jpg',
-        carol: "God rest ye merry gentlemen,\nLet nothing you dismay,\nRemember Christ our saviour,\nWas born on Christmas day."
+        image: '1000146741.jpg',
+        carol: "Seven white flakes drift slowly down,\nA velvet hush on roof and bough,\nA peaceful pause in every town\nThat holds the magic here and now."
       },
       8: {
-        image: 'day8.jpg',
+        image: '1000146741.jpg',
         carol: "Eight candles burn with steady grace,\nCasting a warm and amber glow,\nUpon a calm and sheltered place\nBeneath a blanket made of snow."
       },
       9: {
@@ -618,6 +638,8 @@
     const frontDoors = document.getElementById('frontDoors');
     const enterBtn = document.getElementById('enterBtn');
     const previewBtn = document.getElementById('previewBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
     const dayModal = document.getElementById('dayModal');
     const modalDayTitle = document.getElementById('modalDayTitle');
     const modalImage = document.getElementById('modalImage');
@@ -630,9 +652,34 @@
     let previewMode = false;
     let toastTimer = null;
 
+    bgMusic.volume = 0.22; // Soft background symphony level
+
+    function updateMusicButton() {
+      musicBtn.textContent = bgMusic.paused ? '♪ Music: OFF' : '♪ Music: ON';
+    }
+
+    async function startBackgroundMusic() {
+      try {
+        await bgMusic.play();
+      } catch (err) {
+        // If playback fails (e.g. missing file or strict browser rule), keep button accurate
+      }
+      updateMusicButton();
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        startBackgroundMusic();
+      } else {
+        bgMusic.pause();
+        updateMusicButton();
+      }
+    });
+
     function openHotelDoors() {
       frontDoors.classList.add('opened');
       enterBtn.classList.add('hidden');
+      startBackgroundMusic();
     }
 
     frontDoors.addEventListener('click', openHotelDoors);
@@ -739,3 +786,4 @@
   </script>
 </body>
 </html>
+
